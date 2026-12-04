@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio | Education</title>
+<style>
+:root{
+  --ink: rgb(23, 50, 71);
+  --rose: rgb(241, 151, 153);
+  --sky: rgb(167, 205, 217);
+  --muted: #465d6e;
+  --cream: #fffdf8;
+  --shadow: 0 24px 70px rgba(23, 50, 71, 0.22);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:system-ui,-apple-system,sans-serif;background:var(--cream);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit}
+
+/* Navigation */
+nav{position:fixed;z-index:20;top:0;width:100%;display:flex;justify-content:space-between;align-items:center;padding:17px 6%;background:rgba(255,253,248,0.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(23,50,71,0.08)}
+.brand{font-size:.76rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
+.links{display:flex;gap:30px;font-size:.85rem;font-weight:650}
+.links a:hover{color:var(--rose)}
+.menu{display:none;border:0;background:none;font-size:1.5rem;color:var(--ink);cursor:pointer}
+
+/* Sections & 3D Parallax */
+section{position:relative;overflow:hidden;scroll-margin-top:70px;perspective:1200px}
+.inner{width:min(1120px,88vw);margin:auto;position:relative;z-index:2;transform-style:preserve-3d}
+.eyebrow{text-transform:uppercase;letter-spacing:.2em;font-size:.72rem;font-weight:800;color:var(--ink);opacity:.8}
+.title{font:500 clamp(2.4rem,5vw,4.1rem)/1.05 Georgia,serif;margin:12px 0 20px}
+.copy{color:var(--muted);line-height:1.85;max-width:62ch}
+
+/* HOME: Two-color gradient (Rose & Sky Blue) */
+#home{min-height:100vh;padding-top:75px;display:grid;align-items:center;background:linear-gradient(135deg, rgb(241, 151, 153), rgb(167, 205, 217))}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;padding:55px 0}
+.hero h1{font:500 clamp(3.2rem,7.5vw,6.2rem)/.95 Georgia,serif;margin:20px 0;color:var(--ink)}
+.hero h1 span{font-style:italic;color:#fff}
+.hero p{max-width:440px;line-height:1.8;color:var(--ink);opacity:.9}
+.cta{display:inline-flex;gap:12px;margin-top:20px;padding:14px 24px;border-radius:99px;background:var(--ink);color:#fff;font-size:.85rem;font-weight:750;border:0;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(23,50,71,0.25)}
+.frame{height:min(68vh,600px);min-height:390px;position:relative;perspective:1200px}
+.photo{position:absolute;inset:0;border-radius:46% 46% 18px 18px;overflow:hidden;box-shadow:var(--shadow);transform:rotateY(-8deg) translateZ(20px);border:9px solid rgba(255,255,255,0.65);transition:transform .4s ease-out}
+.photo img{width:100%;height:100%;object-fit:cover;transition:opacity .7s ease-in-out}
+.photo:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(23,50,71,0.45),transparent 55%)}
+.caption{position:absolute;bottom:25px;left:28px;color:#fff;z-index:2;font:italic 1.25rem Georgia}
+.dots{display:flex;gap:8px;margin-top:24px}
+.dots button{width:25px;height:4px;border:0;border-radius:4px;background:rgba(255,255,255,0.6);padding:0;cursor:pointer;transition:.3s}
+.dots button.active{background:var(--ink);width:40px}
+
+/* ABOUT ME: Two-color gradient (Sky Blue & Soft Cream) */
+#about{padding:125px 0;background:linear-gradient(120deg, rgb(167, 205, 217), #f7fafb)}
+.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:9%;align-items:center}
+.portrait{position:relative;padding:20px 25px 25px 0;perspective:1000px}
+.portrait:before{content:"";position:absolute;inset:0 0 0 25px;background:linear-gradient(145deg, rgb(241, 151, 153), rgb(23, 50, 71));border-radius:48% 48% 16px 16px;transform:translateZ(-40px) rotate(-5deg)}
+.portrait img{position:relative;width:100%;height:500px;object-fit:cover;border-radius:48% 48% 16px 16px;box-shadow:var(--shadow);transform:translateZ(30px) rotateY(-5deg);transition:transform .4s ease-out}
+.note{position:absolute;right:-20px;bottom:45px;background:#fff;padding:15px 20px;box-shadow:var(--shadow);font:italic 1.05rem Georgia;transform:rotate(3deg) translateZ(45px);color:var(--ink)}
+.about-text p{line-height:1.95;color:var(--muted)}
+.signature{font:italic 1.6rem Georgia;color:var(--ink);margin-top:24px}
+
+/* RESUME: Two-color gradient (Deep Navy & Sky Blue) */
+#resume{padding:115px 0;background:linear-gradient(130deg, rgb(23, 50, 71), rgb(167, 205, 217))}
+#resume .eyebrow{color:#fff}
+.resume-panel{display:flex;justify-content:space-between;align-items:center;gap:30px;padding:clamp(28px,5vw,60px);background:rgba(255,255,255,0.88);backdrop-filter:blur(10px);border:1px solid #fff;border-radius:28px;box-shadow:var(--shadow);transform:translateZ(20px)}
+.resume-panel p{color:var(--muted);line-height:1.8;max-width:560px}
+.resume-icon{font-size:8rem;color:rgba(23,50,71,0.18)}
+
+/* GALLERY: Two-color gradient (Rose & Deep Navy) */
+#gallery{padding:120px 0;background:linear-gradient(135deg, rgb(241, 151, 153), rgb(23, 50, 71))}
+#gallery .eyebrow,#gallery .title,#gallery .copy{color:#fff}
+#gallery .copy{opacity:.9}
+.gallery-head{text-align:center;margin-bottom:30px}
+.gallery-head .copy{margin:auto}
+.map{position:relative;margin:40px auto 0;width:100%;aspect-ratio:1.85;background:linear-gradient(145deg,rgba(255,255,255,0.22),rgba(255,255,255,0.08));backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.45);border-radius:28px;box-shadow:var(--shadow);overflow:hidden;transform:translateZ(15px)}
+.world{position:absolute;inset:5%;width:90%;height:90%;animation:floatMap 8s ease-in-out infinite}
+@keyframes floatMap{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.land{fill:rgba(255,253,248,0.92);stroke:rgb(241, 151, 153);stroke-width:1.4;stroke-linejoin:round}
+.gridline{stroke:rgba(255,255,255,0.25);stroke-width:.7;fill:none}
+.pin{position:absolute;transform:translate(-50%,-50%);border:0;background:var(--ink);color:#fff;width:24px;height:24px;border-radius:50%;box-shadow:0 0 0 5px rgba(255,255,255,0.7),0 5px 12px rgba(23,50,71,0.35);z-index:3;font-size:10px;cursor:pointer;transition:.25s}
+.pin:before{content:"";position:absolute;inset:-8px;border:1px solid rgba(255,255,255,0.85);border-radius:50%;animation:pulse 2.7s infinite}
+.pin:hover{transform:translate(-50%,-50%) scale(1.35);background:var(--rose);color:var(--ink)}
+@keyframes pulse{to{transform:scale(1.8);opacity:0}}
+.legend{text-align:center;color:rgba(255,255,255,0.88);font-size:.85rem;margin-top:18px}
+
+/* CONTACT: Two-color gradient (Sky Blue & Rose) */
+#contact{padding:120px 0;background:linear-gradient(125deg, rgb(167, 205, 217), rgb(241, 151, 153))}
+.contact{display:grid;grid-template-columns:.85fr 1.15fr;gap:9%;align-items:start}
+.socials{display:flex;gap:12px;margin-top:30px}
+.socials a{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--ink);font-weight:800;box-shadow:0 8px 22px rgba(23,50,71,0.15);transition:.25s}
+.socials a:hover{transform:translateY(-3px);background:var(--ink);color:#fff}
+.card{background:rgba(255,255,255,0.88);backdrop-filter:blur(10px);border:1px solid #fff;border-radius:25px;padding:clamp(22px,4vw,40px);box-shadow:var(--shadow)}
+.field{margin-bottom:17px}
+.field label{display:block;font-size:.78rem;font-weight:750;margin-bottom:8px}
+.field input,.field textarea{width:100%;border:1px solid rgba(23,50,71,0.2);background:#fffdfb;border-radius:12px;padding:13px;outline:none}
+.field input:focus,.field textarea:focus{border-color:var(--ink)}
+.field textarea{min-height:130px;resize:vertical}
+.submit{border:0;border-radius:99px;padding:14px 24px;background:var(--ink);color:#fff;font-weight:750;cursor:pointer}
+.fine{font-size:.72rem;color:var(--muted);line-height:1.6;margin-top:14px}
+
+footer{text-align:center;padding:24px;background:var(--ink);color:var(--sky);font-size:.76rem;letter-spacing:.08em}
+
+/* Modals with blurred backdrop */
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(23,50,71,0.65);backdrop-filter:blur(14px)}
+.modal.open{display:flex;animation:fade .25s}
+.modal-card{position:relative;width:min(900px,96vw);max-height:90vh;overflow:auto;background:#fffdf8;border-radius:22px;box-shadow:0 30px 100px rgba(7,19,28,0.45);animation:lift .35s}
+.close{position:sticky;top:12px;float:right;margin:12px 12px -44px 0;z-index:5;border:0;border-radius:50%;width:38px;height:38px;background:var(--ink);color:#fff;font-size:1.2rem;cursor:pointer}
+.modal-content{padding:34px}
+.modal-content h2{font:500 2rem Georgia;margin:0 0 14px}
+.pdf{width:100%;height:72vh;border:0;border-radius:12px}
+.place-photo{display:block;width:100%;max-height:68vh;object-fit:cover;border-radius:14px;margin-bottom:18px}
+.modal-content p{color:var(--muted);line-height:1.7}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes lift{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
+.reveal{opacity:0;transform:translateY(25px);transition:.8s}
+.reveal.visible{opacity:1;transform:none}
+
+@media(max-width:760px){
+  .menu{display:block}
+  .links{display:none;position:absolute;top:58px;left:5vw;right:5vw;padding:20px;background:#fff;border-radius:16px;box-shadow:var(--shadow);flex-direction:column}
+  .links.show{display:flex}
+  .hero,.about,.contact{grid-template-columns:1fr}
+  .hero{gap:35px}
+  .frame{height:440px;min-height:0;width:min(100%,440px);margin:auto}
+  .about{gap:40px}
+  .portrait{width:min(100%,430px);margin:auto}
+  .portrait img{height:430px}
+  .resume-panel{align-items:flex-start;flex-direction:column}
+  .resume-icon{display:none}
+  #about,#resume,#gallery,#contact{padding:90px 0}
+  .map{aspect-ratio:1.18;border-radius:17px}
+  .world{inset:6% 2%;width:96%;height:88%}
+  .pin{width:19px;height:19px;font-size:8px}
+  .contact{gap:38px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="#home">Portfolio · Education</a>
+  <button class="menu" id="menu" aria-label="Open menu">☰</button>
+  <div class="links" id="links">
+    <a href="#home">Home</a>
+    <a href="#about">About Me</a>
+    <a href="#resume">Résumé</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HOME -->
+<section id="home">
+  <div class="inner hero">
+    <div class="reveal">
+      <div class="eyebrow">Learn · inspire · transform</div>
+      <h1>Hello, I’m<br><span>Suan Schnell.</span></h1>
+      <p>An educator, lifelong learner, and passionate advocate for creating experiences that spark curiosity and open new opportunities.</p>
+      <a class="cta" href="#about">Get to know me ↘</a>
+      <div class="dots" id="dots">
+        <button class="active" aria-label="Slide 1"></button>
+        <button aria-label="Slide 2"></button>
+        <button aria-label="Slide 3"></button>
+      </div>
+    </div>
+    <div class="frame reveal" data-parallax>
+      <div class="photo">
+        <img id="heroImg" src="images/hero1.jpg" alt="Portrait of the author">
+        <div class="caption" id="caption">Teaching is planting seeds for the future</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT ME -->
+<section id="about">
+  <div class="inner about">
+    <div class="portrait reveal" data-parallax>
+      <img src="images/Suan.jpeg" alt="The author with her father">
+      <div class="note">My roots, my inspiration</div>
+    </div>
+    <div class="about-text reveal">
+      <div class="eyebrow">A little about me</div>
+      <h2 class="title">About Me</h2>
+      <p>I am a curious person who believes deeply in the transformative power of education. I am inspired by supporting others throughout their learning journeys and discovering new ways to teach. I believe in an approachable, creative, and inclusive education where every story and every voice matters. My family and life experiences have shaped the values that guide me. I enjoy learning, sharing knowledge, and turning challenges into opportunities. My purpose is to make a positive difference through teaching.</p>
+      <div class="signature">With care and purpose.</div>
+    </div>
+  </div>
+</section>
+
+<!-- RESUME -->
+<section id="resume">
+  <div class="inner reveal">
+    <div class="eyebrow">Experience and education</div>
+    <div class="resume-panel">
+      <div>
+        <h2 class="title">Résumé</h2>
+        <p>Explore my academic background, professional experience, skills, and projects. Open the document to read my full résumé without leaving this website.</p>
+        <button class="cta" id="openResume">View my résumé ↗</button>
+      </div>
+      <div class="resume-icon">▤</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="inner">
+    <div class="gallery-head reveal">
+      <div class="eyebrow">A view of the world</div>
+      <h2 class="title">Gallery</h2>
+      <p class="copy">Every place holds a story and an opportunity to learn. Select the map markers to discover photographs and memories.</p>
+    </div>
+    <div class="map reveal">
+      <svg class="world" viewBox="0 0 1000 520" role="img" aria-label="Illustrated world map">
+        <g class="gridline"><path d="M0 130H1000M0 260H1000M0 390H1000M250 0V520M500 0V520M750 0V520"/></g>
+        <g class="land">
+          <path d="M75 105L115 62 184 50 226 75 275 67 308 101 287 139 250 151 231 190 195 207 173 253 139 246 122 205 93 184 65 143Z"/>
+          <path d="M226 260L267 274 292 316 282 359 303 395 282 452 257 492 235 454 222 402 202 360 205 315Z"/>
+          <path d="M420 105L460 76 511 83 545 105 584 95 615 115 653 108 685 135 670 166 630 175 612 204 575 199 554 228 520 219 495 185 458 179 433 148Z"/>
+          <path d="M493 235L535 222 579 245 594 287 579 330 562 385 535 425 506 389 490 343 476 294Z"/>
+          <path d="M630 94L689 67 760 78 815 99 870 93 930 128 914 163 863 176 821 159 779 182 740 163 702 183 670 155Z"/>
+          <path d="M770 290L820 270 869 288 900 326 878 361 836 370 798 346Z"/>
+          <path d="M912 402L940 390 963 412 947 439 918 435Z"/>
+          <path d="M357 174L374 165 388 180 377 199 360 194Z"/>
+        </g>
+      </svg>
+      <div id="pins"></div>
+    </div>
+    <div class="legend">✦ Select a country · 18 places (3 per continent) to discover</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="inner contact">
+    <div class="reveal">
+      <div class="eyebrow">Let’s connect</div>
+      <h2 class="title">Contact Me</h2>
+      <p class="copy">Do you have an idea, a collaboration proposal, or simply want to say hello? I would love to hear from you.</p>
+      <div class="socials">
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">◎</a>
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+      </div>
+    </div>
+    <form class="card reveal" id="contactForm">
+      <div class="field"><label for="name">Name</label><input id="name" name="name" required placeholder="Your name"></div>
+      <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" required placeholder="you@example.com"></div>
+      <div class="field"><label for="message">Message</label><textarea id="message" name="message" required placeholder="Write your message..."></textarea></div>
+      <button class="submit" type="submit">Send message ↗</button>
+      <p class="fine">When you submit, your email application will open with the message ready to send.</p>
+    </form>
+  </div>
+</section>
+
+<footer>© <span id="year"></span> · PERSONAL PORTFOLIO · MADE WITH PURPOSE</footer>
+
+<!-- Résumé PDF Modal -->
+<div class="modal" id="resumeModal" role="dialog" aria-modal="true" aria-label="Résumé PDF Document">
+  <div class="modal-card">
+    <button class="close" data-close aria-label="Close">×</button>
+    <div class="modal-content">
+      <h2>My Résumé</h2>
+      <iframe class="pdf" src="resume.pdf" title="Résumé PDF document"></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- Gallery Photo Modal -->
+<div class="modal" id="photoModal" role="dialog" aria-modal="true" aria-label="Location photograph">
+  <div class="modal-card">
+    <button class="close" data-close aria-label="Close">×</button>
+    <div class="modal-content">
+      <img class="place-photo" id="placeImg" src="" alt="">
+      <h2 id="placeTitle"></h2>
+      <p id="placeText"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+// Home Carousel (fade in/out every 4 seconds)
+const slides = [
+  ['images/hero1.jpg', 'Teaching is planting seeds for the future'],
+  ['images/hero2.jpg', 'Learning together transforms us'],
+  ['images/hero3.jpg', 'Curiosity knows no borders']
+];
+let current = 0;
+const heroImg = document.getElementById('heroImg');
+const caption = document.getElementById('caption');
+const dots = [...document.querySelectorAll('#dots button')];
+
+function showSlide(n) {
+  current = n;
+  heroImg.style.opacity = 0;
+  setTimeout(() => {
+    heroImg.src = slides[n][0];
+    caption.textContent = slides[n][1];
+    heroImg.style.opacity = 1;
+  }, 350);
+  dots.forEach((d, i) => d.classList.toggle('active', i === n));
+}
+let timer = setInterval(() => showSlide((current + 1) % 3), 4000);
+dots.forEach((d, i) => d.onclick = () => {
+  clearInterval(timer);
+  showSlide(i);
+  timer = setInterval(() => showSlide((current + 1) % 3), 4000);
+});
+
+// World Map: 3 countries per continent (18 total) using images in the "images/" folder
+const places = [
+  // North America
+  ['Canada', 'North America', 18, 25, 'images/canada.jpg', 'Landscapes, diversity, and new educational perspectives.'],
+  ['United States', 'North America', 22, 34, 'images/usa.jpg', 'A journey through cities and places of learning.'],
+  ['Guatemala', 'North America', 28, 48, 'images/guatemala.jpg', 'My home: living culture and inspiring roots.'],
+  // South America
+  ['Brazil', 'South America', 34, 68, 'images/brasil.jpg', 'Nature and diversity in the heart of South America.'],
+  ['Peru', 'South America', 29, 61, 'images/peru.jpg', 'Memory, heritage, and ancestral knowledge.'],
+  ['Argentina', 'South America', 34, 77, 'images/argentina.jpg', 'Traditions, art, and meaningful encounters.'],
+  // Europe
+  ['Spain', 'Europe', 48, 43, 'images/espana.jpg', 'Art, architecture, and cultural heritage.'],
+  ['France', 'Europe', 47, 38, 'images/francia.jpg', 'A place to discover history and creativity.'],
+  ['Italy', 'Europe', 52, 46, 'images/italia.jpg', 'Beauty, design, and classical culture.'],
+  // Africa
+  ['Morocco', 'Africa', 49, 55, 'images/marruecos.jpg', 'Colors and traditions of North Africa.'],
+  ['Egypt', 'Africa', 56, 58, 'images/egipto.jpg', 'A journey through ancient history.'],
+  ['South Africa', 'Africa', 63, 72, 'images/sudafrica.jpg', 'Natural and cultural diversity.'],
+  // Asia
+  ['Japan', 'Asia', 73, 42, 'images/japon.jpg', 'Tradition and innovation in harmony.'],
+  ['China', 'Asia', 67, 36, 'images/china.jpg', 'A culture with a remarkable historical heritage.'],
+  ['India', 'Asia', 63, 49, 'images/india.jpg', 'Color, spirituality, and diversity.'],
+  // Oceania
+  ['Australia', 'Oceania', 83, 75, 'images/australia.jpg', 'Nature and cities by the ocean.'],
+  ['New Zealand', 'Oceania', 91, 83, 'images/nuevazelanda.jpg', 'Mountains and landscapes that invite exploration.'],
+  ['Fiji', 'Oceania', 94, 64, 'images/fiyi.jpg', 'Islands, ocean, and Pacific cultures.']
+];
+
+const pins = document.getElementById('pins');
+const photoModal = document.getElementById('photoModal');
+places.forEach(p => {
+  const b = document.createElement('button');
+  b.className = 'pin';
+  b.style.left = p[2] + '%';
+  b.style.top = p[3] + '%';
+  b.textContent = '✦';
+  b.title = p[0];
+  b.setAttribute('aria-label', 'View photo of ' + p[0]);
+  b.onclick = () => {
+    document.getElementById('placeImg').src = p[4];
+    document.getElementById('placeImg').alt = 'Photo of ' + p[0];
+    document.getElementById('placeTitle').textContent = p[0] + ' · ' + p[1];
+    document.getElementById('placeText').textContent = p[5];
+    photoModal.classList.add('open');
+  };
+  pins.appendChild(b);
+});
+
+// Modals
+const resumeModal = document.getElementById('resumeModal');
+document.getElementById('openResume').onclick = () => resumeModal.classList.add('open');
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('.modal').classList.remove('open'));
+document.querySelectorAll('.modal').forEach(m => m.onclick = e => { if (e.target === m) m.classList.remove('open'); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal.open').forEach(m => m.classList.remove('open')); });
+
+// Contact form with hidden email address
+document.getElementById('contactForm').onsubmit = e => {
+  e.preventDefault();
+  const f = new FormData(e.currentTarget);
+  const to = 'yepope50' + '@' + 'gmail.com';
+  const subject = encodeURIComponent('Message from my portfolio - ' + f.get('name'));
+  const body = encodeURIComponent('Name: ' + f.get('name') + '\nEmail: ' + f.get('email') + '\n\n' + f.get('message'));
+  location.href = 'mailto:' + to + '?subject=' + subject + '&body=' + body;
+};
+
+// 3D Parallax mouse tilt
+document.querySelectorAll('[data-parallax]').forEach(el => {
+  el.addEventListener('mousemove', e => {
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    const target = el.querySelector('.photo, img');
+    if (target) target.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 12}deg) translateZ(30px)`;
+  });
+  el.addEventListener('mouseleave', () => {
+    const target = el.querySelector('.photo, img');
+    if (target) target.style.transform = '';
+  });
+});
+
+// Mobile menu & scroll reveal
+document.getElementById('year').textContent = new Date().getFullYear();
+document.getElementById('menu').onclick = () => document.getElementById('links').classList.toggle('show');
+document.querySelectorAll('.links a').forEach(a => a.onclick = () => document.getElementById('links').classList.remove('show'));
+const observer = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+}), { threshold: .12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
